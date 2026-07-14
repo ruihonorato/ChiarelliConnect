@@ -1,0 +1,21 @@
+{
+  "name": "Chiarelli Connect",
+  "short_name": "Chiarelli",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1a30",
+  "theme_color": "#00b4d8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "logo.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

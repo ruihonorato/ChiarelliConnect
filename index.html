@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiarelli Connect - O Futuro do Ensino Agrícola</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome (Ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================
+           PALETA DE CORES DA ESCOLA: AZUL CELESTE E AMARELO
+           ========================================================== */
+        :root {
+            --bg-dark-blue: #0b1a30;    /* Fundo Azul Escuro para contraste */
+            --celestial-blue: #00b4d8;  /* Azul Celeste Principal */
+            --celestial-hover: #0096c7; /* Azul Celeste ao passar o mouse */
+            --school-yellow: #ffb703;   /* Amarelo Ouro da Escola */
+            --school-yellow-hover: #f1a80a;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Degradê suave do azul escuro para um tom mais médio de azul */
+            background: linear-gradient(135deg, #07111e 0%, var(--bg-dark-blue) 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .navbar-brand img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 50%;
+            /* Borda sutil amarela para destacar a logo menor */
+            border: 2px solid var(--school-yellow); 
+        }
+
+        /* Botões em Azul Celeste */
+        .btn-celestial {
+            background-color: var(--celestial-blue);
+            color: #07111e;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .btn-celestial:hover {
+            background-color: var(--celestial-hover);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Botão Destaque Amarelo */
+        .btn-yellow {
+            background-color: var(--school-yellow);
+            color: #07111e;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .btn-yellow:hover {
+            background-color: var(--school-yellow-hover);
+            color: #07111e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 183, 3, 0.4);
+        }
+
+        .btn-outline-white {
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-white:hover {
+            border-color: var(--celestial-blue);
+            color: var(--celestial-blue);
+            background-color: rgba(0, 180, 216, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .hero-section {
+            padding: 100px 0;
+        }
+        .text-yellow {
+            color: var(--school-yellow);
+        }
+        .text-celestial {
+            color: var(--celestial-blue);
+        }
+
+        /* ==========================================================
+           REMOÇÃO DO QUADRADO BRANCO & ANIMAÇÃO FLUTUANTE DA LOGO
+           ========================================================== */
+        @keyframes floatAnimation {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px); /* Movimento suave para cima */
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* O truque definitivo para remover o fundo branco da logo circular */
+        .hero-img-wrapper {
+            display: inline-block;
+            border-radius: 50%;
+            overflow: hidden; /* Corta o quadrado perfeito no formato do círculo */
+            box-shadow: 0 10px 30px rgba(0, 180, 216, 0.3); /* Sombra neon azul celeste */
+            border: 6px solid var(--school-yellow); /* Moldura dourada que destaca o círculo */
+            animation: floatAnimation 5s ease-in-out infinite;
+        }
+
+        .hero-img {
+            max-width: 380px; /* Limita o tamanho ideal da logo na tela */
+            width: 100%;
+            height: auto;
+            display: block;
+            /* Com o overflow:hidden no wrapper e border-radius 50%, o branco some e a logo mantém 100% do seu brilho */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO (NAVBAR) -->
+    <nav class="navbar navbar-expand-lg navbar-dark pt-4">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <img src="logo.jpeg" alt="Logo Chiarelli">
+                <span class="fw-bold fs-4">Chiarelli <span class="text-celestial">Connect</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link active" href="#">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Sobre o Colégio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Recursos</a></li>
+                    <li class="nav-item">
+                        <!-- Redireciona o usuário para logar com @escola -->
+                        <a class="btn btn-celestial px-4 rounded-pill d-flex align-items-center gap-2" href="login.html">
+                            <i class="fa-solid fa-right-to-bracket"></i> Acesso @escola
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SEÇÃO PRINCIPAL (HERO) -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="badge px-3 py-2 rounded-pill mb-3 text-uppercase fw-bold" style="background-color: rgba(255, 183, 3, 0.15) !important; color: var(--school-yellow) !important; border: 1px solid rgba(255, 183, 3, 0.3);">
+                        Tecnologia, Campo & Tradição
+                    </span>
+                    <h1 class="display-4 fw-bold lh-sm mb-4">O futuro do ensino agrícola na <span class="text-yellow">sua mão</span></h1>
+                    <p class="lead text-white-50 mb-5">
+                        Bem-vindo ao Chiarelli Connect. O canal exclusivo para alunos e professores acessarem relatórios, rotinas práticas de agronomia e nossa IA com o seu login institucional <strong class="text-celestial">@escola</strong>.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="login.html" class="btn btn-yellow px-5 py-3 rounded-pill fs-5">Começar Agora</a>
+                        <a href="#" class="btn btn-outline-white px-5 py-3 rounded-pill fs-5">Ver Recursos</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <!-- Wrapper circular inteligente: retém a imagem em círculo perfeito eliminando o fundo branco original do JPEG -->
+                    <div class="hero-img-wrapper">
+                        <img src="logo.jpeg" alt="Logotipo Agronegócio Chiarelli" class="hero-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

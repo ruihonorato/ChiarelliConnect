@@ -1,0 +1,121 @@
+/* ==========================================================================
+   VARIÁVEIS E ESTILIZAÇÃO DO TEMA DE LOGIN
+   ========================================================================== */
+:root {
+    --primary-color: #1e3a27;   /* Verde Escuro */
+    --accent-color: #2ec4b6;    /* Turquesa Tecnológico */
+    --accent-hover: #20a396;
+    --dark-bg: #0b150f;         /* Fundo Quase Preto/Verde Escuro */
+    --text-light-50: rgba(255, 255, 255, 0.7);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, rgba(11, 21, 15, 0.95) 0%, rgba(30, 58, 39, 0.9) 100%), 
+                url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=1000') no-repeat center center;
+    background-size: cover;
+    color: #ffffff;
+}
+
+/* Botão Voltar para Home */
+.btn-back-home {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+}
+
+.btn-back-home:hover {
+    background: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+    transform: translateX(-3px);
+}
+
+/* Card de Login Glassmorphic */
+.login-card {
+    background: rgba(30, 58, 39, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+}
+
+.login-logo {
+    height: 70px;
+    width: auto;
+    filter: drop-shadow(0 0 15px rgba(46, 196, 182, 0.3));
+}
+
+.text-accent {
+    color: var(--accent-color);
+}
+
+.text-light-50 {
+    color: var(--text-light-50);
+}
+
+/* Inputs do Bootstrap Customizados */
+.input-group-text {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border-right: none;
+}
+
+.form-control {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border-left: none;
+}
+
+.form-control:focus {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent-color);
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Forçar o ícone a acompanhar a cor de foco do input */
+.input-group:focus-within .input-group-text {
+    border-color: var(--accent-color);
+    color: var(--accent-color) !important;
+}
+
+/* Botão de Entrada */
+.btn-accent {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-accent:hover {
+    background-color: var(--accent-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(46, 196, 182, 0.4);
+}
+
+.form-check-input {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.form-check-input:checked {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}

@@ -1,0 +1,322 @@
+:root {
+    --bg-dark-blue: #07111e;
+    --card-bg-blue: #0b1a30;
+    --celestial-blue: #00b4d8;
+    --school-yellow: #ffb703;
+}
+
+body {
+    background-color: var(--bg-dark-blue);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* CONTAINER PRINCIPAL */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL (SIDEBAR) */
+.sidebar {
+    width: 260px;
+    background-color: var(--card-bg-blue);
+    border-right: 2px solid rgba(0, 180, 216, 0.15);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.logo-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--school-yellow);
+}
+
+.logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.brand-text {
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.text-celestial {
+    color: var(--celestial-blue);
+}
+
+.text-yellow {
+    color: var(--school-yellow);
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.menu-item a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    color: #a0aec0;
+    text-decoration: none;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.menu-item:hover a, .menu-item.active a {
+    color: #ffffff;
+    background-color: rgba(0, 180, 216, 0.15);
+    border-left: 4px solid var(--celestial-blue);
+}
+
+.btn-logout {
+    color: #ff8a80;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 12px;
+}
+
+.btn-logout:hover {
+    background-color: rgba(231, 76, 60, 0.15);
+}
+
+/* ÁREA DE CONTEÚDO */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 70px;
+    background-color: var(--card-bg-blue);
+    border-bottom: 2px solid rgba(0, 180, 216, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+}
+
+.btn-toggle-sidebar {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--celestial-blue);
+    color: #07111e;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: block;
+}
+
+.user-role {
+    font-size: 0.75rem;
+}
+
+.content-body {
+    padding: 30px;
+    flex-grow: 1;
+}
+
+/* CARDS GLASS */
+.card-glass {
+    background: rgba(11, 26, 48, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 180, 216, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.bg-white-5 {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* SEÇÕES DINÂMICAS */
+.dashboard-section {
+    display: none;
+}
+
+.dashboard-section.active {
+    display: block;
+}
+
+/* CARTEIRINHA DIGITAL */
+.student-card {
+    width: 330px;
+    background: linear-gradient(135deg, var(--card-bg-blue) 0%, #102d54 100%);
+    border: 2px solid var(--school-yellow);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 15px 30px rgba(255, 183, 3, 0.15);
+}
+
+.card-header-school {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1.5px solid var(--school-yellow);
+}
+
+.avatar-box {
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(0, 180, 216, 0.3);
+}
+
+.qr-code-placeholder {
+    width: 90px;
+    height: 90px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* RECURSO DE CÂMERA */
+.camera-box {
+    width: 100%;
+    height: 250px;
+    background-color: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px dashed var(--celestial-blue);
+}
+
+#webcam {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    border: 2px dashed rgba(255, 183, 3, 0.7);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* GALERIA DE FOTOS */
+.gallery-card {
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    background: rgba(11, 26, 48, 0.85);
+    width: 100%;
+    text-align: center;
+    padding: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* CHAT DESIGN */
+.chat-bubble {
+    padding: 10px 14px;
+    border-radius: 14px;
+    max-width: 80%;
+    font-size: 0.9rem;
+}
+
+.chat-bubble.incoming {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-left: 4px solid var(--celestial-blue);
+}
+
+.chat-bubble.outgoing {
+    background-color: var(--celestial-blue);
+    color: #07111e;
+    margin-left: auto;
+    font-weight: 500;
+}
+
+/* BOTÕES GERAIS */
+.btn-celestial {
+    background-color: var(--celestial-blue);
+    color: #07111e;
+    font-weight: 600;
+}
+
+.btn-celestial:hover {
+    background-color: #0096c7;
+    color: white;
+}
+
+.btn-yellow {
+    background-color: var(--school-yellow);
+    color: #07111e;
+    font-weight: 600;
+}
+
+.btn-yellow:hover {
+    background-color: #f1a80a;
+}

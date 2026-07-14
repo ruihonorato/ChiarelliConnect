@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - Chiarelli Connect</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- Bloqueador de segurança nativo -->
+    <div id="loadingOverlay" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #07111e; z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+        <div class="spinner-border text-info mb-3" role="status"></div>
+        <p class="text-white-50">Validando credenciais de acesso...</p>
+    </div>
+
+    <div class="dashboard-container">
+        
+        <!-- MENU LATERAL -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo-circle">
+                    <img src="logo.jpeg" alt="Logo">
+                </div>
+                <span class="brand-text">Chiarelli <span class="text-celestial">Connect</span></span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-target="visao-geral">
+                    <a href="#"><i class="fa-solid fa-house"></i> <span>Início</span></a>
+                </li>
+                <li class="menu-item" data-target="carteirinha">
+                    <a href="#"><i class="fa-solid fa-id-card"></i> <span>Carteirinha Digital</span></a>
+                </li>
+                <li class="menu-item" data-target="secretaria">
+                    <a href="#"><i class="fa-solid fa-file-signature"></i> <span>Assinatura & Docs</span></a>
+                </li>
+                <li class="menu-item" data-target="biblioteca">
+                    <a href="#"><i class="fa-solid fa-book-open"></i> <span>Biblioteca</span></a>
+                </li>
+                <li class="menu-item" data-target="galeria">
+                    <a href="#"><i class="fa-solid fa-images"></i> <span>Galeria de Fotos</span></a>
+                </li>
+                <li class="menu-item" data-target="chat">
+                    <a href="#"><i class="fa-solid fa-comments"></i> <span>Chat Escolar</span></a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button id="btnLogOutReal" class="btn-logout bg-transparent border-0 text-start w-100 text-white-50">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span>Sair</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <button class="btn-toggle-sidebar" id="sidebarToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="notification-badge position-relative me-2">
+                        <i class="fa-solid fa-bell fs-5 text-white-50"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                    </div>
+                    <div class="user-profile-header">
+                        <div class="user-avatar" id="userAvatarText">U</div>
+                        <div class="user-info-text d-none d-sm-block">
+                            <span class="user-name text-white" id="userEmailHeader">Carregando...</span>
+                            <span class="user-role text-yellow">Acesso Autorizado</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SEÇÕES DINÂMICAS -->
+            <div class="content-body">
+                
+                <!-- 1. VISÃO GERAL -->
+                <section id="visao-geral" class="dashboard-section active">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fw-bold text-white">Mural & Avisos</h2>
+                        <span class="badge bg-success text-white px-3 py-2 rounded-pill"><i class="fa-solid fa-shield-halved me-1"></i> Conectado Localmente</span>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <div class="card-glass p-4 mb-4">
+                                <h4 class="fw-bold mb-3 text-yellow"><i class="fa-solid fa-bullhorn me-2"></i>Comunicados Oficiais</h4>
+                                <div class="comunicado-item p-3 mb-3 rounded border-start border-4 border-info bg-white-5" style="background-color: rgba(255,255,255,0.03);">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <strong class="text-celestial">Visita Técnica Confirmada</strong>
+                                        <span class="small text-white-50">Hoje</span>
+                                    </div>
+                                    <p class="mb-0 text-white-50 small">A saída para o Dia de Campo na Fazenda Modelo ocorrerá nesta sexta-feira às 07:00. Não esqueça do calçado fechado.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="card-glass p-4">
+                                <h4 class="fw-bold mb-3 text-celestial"><i class="fa-solid fa-calendar-days me-2"></i>Próximos Eventos</h4>
+                                <div class="agenda-timeline">
+                                    <div class="agenda-node border-start ps-3 pb-3 position-relative" style="border-color: rgba(255,255,255,0.15) !important;">
+                                        <span class="text-yellow small d-block">Amanhã - 08:00</span>
+                                        <strong class="small text-white">Manejo de Solo (Prática)</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. CARTEIRINHA DIGITAL -->
+                <section id="carteirinha" class="dashboard-section">
+                    <h2 class="fw-bold mb-4 text-white">Carteirinha de Estudante</h2>
+                    <div class="d-flex justify-content-center">
+                        <div class="student-card" style="background: linear-gradient(135deg, #0b1a30 0%, #1e3a5f 100%); border: 2px solid #ffb703; border-radius: 20px; width: 350px; padding: 25px;">
+                            <div class="card-header-school d-flex align-items-center gap-3">
+                                <img src="logo.jpeg" alt="Logo" class="card-logo" style="width: 50px; height: 50px; border-radius: 50%;">
+                                <div>
+                                    <h6 class="mb-0 fw-bold text-yellow" style="letter-spacing: 1px;">CHIARELLI</h6>
+                                    <span class="card-subtitle text-celestial small">COLÉGIO AGRÍCOLA</span>
+                                </div>
+                            </div>
+                            <div class="card-body-student mt-4">
+                                <div class="row align-items-center">
+                                    <div class="col-4 text-center">
+                                        <div class="avatar-box" style="background: rgba(255,255,255,0.1); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fa-solid fa-user fa-2x text-white-50"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-8">
+                                        <h5 class="fw-bold mb-1 text-white" id="cardStudentName" style="font-size: 1.1rem;">ALUNO</h5>
+                                        <p class="mb-1 text-celestial small"><strong>Acesso:</strong> Ativo</p>
+                                        <p class="mb-0 text-white-50 small">Técnico Agrícola</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer-barcode mt-4 text-center">
+                                <div class="qr-code-placeholder mx-auto bg-white p-2" style="width: 80px; height: 80px; border-radius: 8px;">
+                                    <i class="fa-solid fa-qrcode fa-4x text-dark"></i>
+                                </div>
+                                <span class="small text-white-50 d-block mt-2">Código Verificado Localmente</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. ASSINATURA DIGITAL & DOCS -->
+                <section id="secretaria" class="dashboard-section">
+                    <h2 class="fw-bold mb-4 text-white">Assinatura & Envio de Documentos</h2>
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="card-glass p-4">
+                                <h4 class="fw-bold mb-3 text-yellow"><i class="fa-solid fa-camera me-2"></i>Validação Facial</h4>
+                                <p class="text-white-50 small">Assine digitalmente e anexe seu documento pessoal.</p>
+                                
+                                <div class="camera-box mb-3 position-relative" style="background: #000; border-radius: 12px; height: 240px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                    <video id="webcam" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+                                    <canvas id="canvas" class="d-none"></canvas>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-primary flex-grow-1" id="btnIniciarCamera">
+                                        <i class="fa-solid fa-video me-1"></i> Abrir Câmera
+                                    </button>
+                                    <button class="btn btn-warning flex-grow-1" id="btnCapturar" disabled>
+                                        <i class="fa-solid fa-camera me-1"></i> Tirar Foto
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="card-glass p-4">
+                                <h4 class="fw-bold mb-3 text-celestial"><i class="fa-solid fa-file-arrow-up me-2"></i>Upload Oficial</h4>
+                                <form id="docUploadForm">
+                                    <div class="mb-3">
+                                        <label class="form-label text-white-50 small">Tipo de Documento</label>
+                                        <select class="form-select bg-dark text-white border-secondary">
+                                            <option>RG / CNH do Aluno</option>
+                                            <option>Declaração de Matrícula Assinada</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label text-white-50 small">Selecione o arquivo (PDF ou Imagem)</label>
+                                        <input type="file" class="form-control" required>
+                                    </div>
+                                    <div class="captured-preview-container text-center mb-3 d-none" id="previewContainer">
+                                        <span class="text-yellow small d-block mb-1">Foto Capturada:</span>
+                                        <img id="capturedPhotoPreview" class="rounded border border-warning" style="max-height: 120px;">
+                                    </div>
+                                    <button type="submit" class="btn btn-warning w-100 text-dark fw-bold"><i class="fa-solid fa-cloud-arrow-up me-2"></i>Enviar para a Secretaria</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. BIBLIOTECA -->
+                <section id="biblioteca" class="dashboard-section">
+                    <h2 class="fw-bold mb-4 text-white">Biblioteca Escolar</h2>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card-glass p-4 text-center">
+                                <i class="fa-solid fa-book-bookmark text-yellow fa-3x mb-3"></i>
+                                <h5 class="fw-bold text-white">Status do Acervo</h5>
+                                <p class="text-white-50 small">Nenhum livro atrasado.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-glass p-4">
+                                <h5 class="fw-bold mb-3 text-white">Pesquisar Acervo</h5>
+                                <div class="input-group mb-3">
+                                    <input type="text" class="form-control" placeholder="Título do livro...">
+                                    <button class="btn btn-info text-dark"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. GALERIA DE FOTOS -->
+                <section id="galeria" class="dashboard-section">
+                    <h2 class="fw-bold mb-4 text-white">Galeria de Eventos</h2>
+                    <div class="row g-3">
+                        <div class="col-md-4 col-sm-6">
+                            <div class="gallery-card" style="border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+                                <img src="https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=500&q=80" alt="Passeio" style="width: 100%; height: auto; display: block;">
+                                <div class="gallery-caption p-2 text-center bg-dark text-white small">Dia de Campo - Tratores</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. CHAT ESCOLAR -->
+                <section id="chat" class="dashboard-section">
+                    <h2 class="fw-bold mb-4 text-white">Chat em Tempo Real</h2>
+                    <div class="card-glass d-flex flex-column" style="height: 400px; background: rgba(11,26,48,0.5);">
+                        <div class="p-3 border-bottom border-secondary d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-comments text-celestial fa-lg"></i>
+                            <div>
+                                <h6 class="fw-bold mb-0 text-white">Canal Geral de Comunicação</h6>
+                                <small class="text-yellow">Conexão Ativa</small>
+                            </div>
+                        </div>
+                        <div class="chat-messages p-3 flex-grow-1 overflow-y-auto" id="dashboardChatMessages" style="max-height: 240px; color: #fff;"></div>
+                        <div class="p-3 border-top border-secondary">
+                            <form id="dashboardChatForm" class="d-flex gap-2">
+                                <input type="text" id="dashboardChatInput" class="form-control" placeholder="Escreva uma mensagem..." required>
+                                <button type="submit" class="btn btn-info text-dark"><i class="fa-solid fa-paper-plane"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // SEGURANÇA LOCAL: Verifica se o login foi efetuado de fato
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const userEmailHeader = document.getElementById('userEmailHeader');
+        const userAvatarText = document.getElementById('userAvatarText');
+        const cardStudentName = document.getElementById('cardStudentName');
+
+        const usuarioAtivo = localStorage.getItem('usuarioAtivo');
+
+        if (usuarioAtivo) {
+            // Se encontrou a sessão iniciada, exibe o painel
+            loadingOverlay.style.display = 'none';
+            userEmailHeader.innerText = usuarioAtivo;
+            cardStudentName.innerText = usuarioAtivo.split('@')[0].toUpperCase();
+            userAvatarText.innerText = usuarioAtivo.charAt(0).toUpperCase();
+        } else {
+            // Se for invasor, expulsa de volta para o login
+            window.location.href = 'login.html';
+        }
+
+        // Realiza o encerramento da sessão local
+        document.getElementById('btnLogOutReal').addEventListener('click', () => {
+            localStorage.removeItem('usuarioAtivo');
+            window.location.href = 'login.html';
+        });
+    </script>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

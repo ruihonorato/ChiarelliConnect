@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso - Chiarelli Connect</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark-blue: #0b1a30;
+            --celestial-blue: #00b4d8;
+            --celestial-hover: #0096c7;
+            --school-yellow: #ffb703;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #07111e 0%, var(--bg-dark-blue) 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(11, 26, 48, 0.65);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(0, 180, 216, 0.2);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .logo-wrapper {
+            display: inline-block;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--school-yellow);
+            box-shadow: 0 5px 15px rgba(0, 180, 216, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .logo-img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .text-celestial {
+            color: var(--celestial-blue);
+        }
+        .text-yellow {
+            color: var(--school-yellow);
+        }
+
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: var(--celestial-blue);
+            box-shadow: 0 0 0 0.25rem rgba(0, 180, 216, 0.25);
+            color: #ffffff;
+        }
+
+        .btn-login {
+            background-color: var(--celestial-blue);
+            color: #07111e;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-login:hover {
+            background-color: var(--celestial-hover);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .error-box {
+            background-color: rgba(231, 76, 60, 0.15);
+            border: 1px solid #e74c3c;
+            color: #ff8a80;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="logo-wrapper">
+            <img src="logo.jpeg" alt="Logo Chiarelli" class="logo-img">
+        </div>
+
+        <h3 class="fw-bold mb-1">Chiarelli <span class="text-celestial">Connect</span></h3>
+        <p class="text-white-50 small mb-4">Insira suas credenciais institucionais <span class="text-yellow">@escola</span></p>
+
+        <div id="errorBox" class="error-box"></div>
+
+        <form id="loginForm">
+            <!-- E-mail -->
+            <div class="mb-3 text-start">
+                <label class="form-label small text-white-50">E-mail Institucional</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0 text-white-50" style="border-color: rgba(255,255,255,0.15); border-radius: 12px 0 0 12px;"><i class="fa-solid fa-envelope"></i></span>
+                    <input type="email" id="emailInput" class="form-control border-start-0" placeholder="exemplo@escola" style="border-radius: 0 12px 12px 0;" required>
+                </div>
+            </div>
+
+            <!-- Senha -->
+            <div class="mb-4 text-start">
+                <label class="form-label small text-white-50">Senha de Acesso</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0 text-white-50" style="border-color: rgba(255,255,255,0.15); border-radius: 12px 0 0 12px;"><i class="fa-solid fa-lock"></i></span>
+                    <input type="password" id="passwordInput" class="form-control border-start-0" placeholder="••••••••" style="border-radius: 0 12px 12px 0;" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-login mb-3">
+                <i class="fa-solid fa-right-to-bracket me-2"></i>Entrar no Portal
+            </button>
+        </form>
+
+        <div class="d-flex justify-content-between small">
+            <a href="index.html" class="text-white-50 text-decoration-none"><i class="fa-solid fa-arrow-left me-1"></i> Voltar</a>
+            <a href="#" class="text-celestial text-decoration-none">Esqueceu a senha?</a>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('emailInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const errorBox = document.getElementById('errorBox');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            errorBox.style.display = 'none';
+
+            const email = emailInput.value.trim().toLowerCase();
+            const password = passwordInput.value;
+
+            // Validação local profissional do e-mail institucional
+            if (!email.endsWith('@escola')) {
+                errorBox.innerText = "Acesso negado. Você deve utilizar um e-mail institucional terminado em @escola.";
+                errorBox.style.display = 'block';
+                return;
+            }
+
+            // Garante que a senha tenha pelo menos um tamanho mínimo aceitável
+            if (password.length < 4) {
+                errorBox.innerText = "A senha deve conter no mínimo 4 caracteres.";
+                errorBox.style.display = 'block';
+                return;
+            }
+
+            // LOGIN REAL LOCAL: Salva a sessão no navegador para a próxima tela ler
+            localStorage.setItem('usuarioAtivo', email);
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>
